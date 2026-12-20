@@ -62,7 +62,7 @@ The images in `reports/` come from this dataset. No API keys or accounts are nee
 
 ## How to run
 
-Python 3.10 or newer.
+Python 3.11 or newer.
 
 ```bash
 python -m venv .venv
@@ -104,7 +104,7 @@ Result on macOS with Python 3.13 and without PyTorch: 42 passed, 1 skipped. The 
 
 The tests use small synthetic images generated in `tests/conftest.py` (grey noise, with a dark line for the "cracked" class). They check the plumbing: duplicate removal, splitting, CSV formats, metric formulas against scikit-learn, config validation, report files, and that the download script refuses archive entries that point outside the target folder. They say nothing about accuracy on real photos.
 
-`.github/workflows/tests.yml` runs the same command on Python 3.10 and 3.13. Both jobs passed on 20 December 2026.
+`.github/workflows/tests.yml` runs the same command on Python 3.11 and 3.15. Both jobs passed on 20 December 2026.
 
 ## Results
 
