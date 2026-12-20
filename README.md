@@ -104,7 +104,7 @@ Result on macOS with Python 3.13 and without PyTorch: 42 passed, 1 skipped. The 
 
 The tests use small synthetic images generated in `tests/conftest.py` (grey noise, with a dark line for the "cracked" class). They check the plumbing: duplicate removal, splitting, CSV formats, metric formulas against scikit-learn, config validation, report files, and that the download script refuses archive entries that point outside the target folder. They say nothing about accuracy on real photos.
 
-`.github/workflows/tests.yml` runs the same command on Python 3.10 and 3.13.
+`.github/workflows/tests.yml` runs the same command on Python 3.10 and 3.13. Both jobs passed on 20 December 2026.
 
 ## Results
 
@@ -147,7 +147,6 @@ There are no results for ResNet18 or MobileNetV3-Small yet.
 
 - Fine-tuning (`train.py`), prediction from a checkpoint (`predict.py`) and the modules they import (`model.py`, `torch_data.py`). PyTorch was not installed in the environment where this was built, so this code has never been executed. It needs `pip install -r requirements-train.txt` and a one-time download of the ImageNet weights (about 45 MB for ResNet18). A few epochs on 5,551 images should be feasible on a laptop CPU or Apple Silicon and quick on a GPU, but this has not been timed.
 - `tests/test_torch_smoke.py`. It trains MobileNetV3-Small for one epoch on synthetic images with random weights and runs prediction. It is the first thing to run after installing PyTorch, and it may fail on details that could not be checked without it.
-- The GitHub Actions workflow. It has not run, because the repository has not been pushed.
 - `scripts/download_data.py --archive train` and `--archive validation` (147 MB and 49 MB). Their sizes and SHA-256 hashes come from the Hugging Face API for the pinned commit. The archives themselves were never downloaded, so the check has not been exercised on them.
 
 ## Limitations
