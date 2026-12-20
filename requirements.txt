@@ -1,0 +1,2 @@
+# Everything except PyTorch: data handling, baseline, reporting, tests.
+-e .[dev]

@@ -1,0 +1,2 @@
+# Optional: PyTorch and torchvision for damage_classifier.train and damage_classifier.predict.
+-e .[train]

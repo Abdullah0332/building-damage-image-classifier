@@ -1,0 +1,13 @@
+data_root: data/raw/test
+manifest: data/manifest.csv
+output_dir: runs/mobilenet_v3_small
+arch: mobilenet_v3_small
+pretrained: true
+image_size: 224
+batch_size: 32
+epochs: 5
+learning_rate: 3.0e-4
+weight_decay: 1.0e-4
+patience: 2
+num_workers: 2
+seed: 42
